@@ -1,0 +1,187 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h3>Edit Job</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/recruiter/update-job/{{ job.job_id }}" method="POST">
+
+                <!-- Company -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Company</label>
+
+                    <select class="form-select" name="company_id" required>
+
+                        {% for company in companies %}
+
+                        <option value="{{ company.company_id }}"
+                        {% if company.company_id == job.company_id %}selected{% endif %}>
+
+                            {{ company.company_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Job Title -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Job Title</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="title"
+                           value="{{ job.title }}"
+                           required>
+
+                </div>
+
+                <!-- Description -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Job Description</label>
+
+                    <textarea class="form-control"
+                              rows="5"
+                              name="description"
+                              required>{{ job.description }}</textarea>
+
+                </div>
+
+                <!-- Skills -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Skills</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="skills"
+                           value="{{ job.skills }}">
+
+                </div>
+
+                <!-- Salary -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Salary</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="salary"
+                           value="{{ job.salary }}">
+
+                </div>
+
+                <!-- Location -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Location</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="location"
+                           value="{{ job.location }}">
+
+                </div>
+
+                <!-- Experience -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Experience</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="experience"
+                           value="{{ job.experience }}">
+
+                </div>
+
+                <!-- Job Type -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">Job Type</label>
+
+                    <select class="form-select" name="job_type">
+
+                        <option {% if job.job_type=="Full Time" %}selected{% endif %}>
+                            Full Time
+                        </option>
+
+                        <option {% if job.job_type=="Part Time" %}selected{% endif %}>
+                            Part Time
+                        </option>
+
+                        <option {% if job.job_type=="Internship" %}selected{% endif %}>
+                            Internship
+                        </option>
+
+                        <option {% if job.job_type=="Remote" %}selected{% endif %}>
+                            Remote
+                        </option>
+
+                        <option {% if job.job_type=="Contract" %}selected{% endif %}>
+                            Contract
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Deadline -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">Application Deadline</label>
+
+                    <input type="date"
+                           class="form-control"
+                           name="deadline"
+                           value="{{ job.deadline }}">
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Update Job
+
+                </button>
+
+                <a href="/recruiter/view-jobs"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

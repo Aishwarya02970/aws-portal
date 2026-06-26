@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Company Profile</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if company %}
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="35%">Company Name</th>
+                            <td>{{ company.company_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Industry</th>
+                            <td>{{ company.industry }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Website</th>
+                            <td>
+                                <a href="{{ company.website }}" target="_blank">
+                                    {{ company.website }}
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ company.email }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ company.phone }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td>{{ company.address }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card">
+
+                        <div class="card-header bg-light">
+
+                            <h5>About Company</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>{{ company.description }}</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <a href="/recruiter/edit-company/{{ company.company_id }}"
+               class="btn btn-warning">
+
+                Edit Company
+
+            </a>
+
+            <a href="/recruiter/dashboard"
+               class="btn btn-secondary">
+
+                Back to Dashboard
+
+            </a>
+
+            {% else %}
+
+            <div class="alert alert-warning text-center">
+
+                <h4>No Company Profile Found</h4>
+
+                <p>Please add your company profile first.</p>
+
+                <a href="/recruiter/add-company"
+                   class="btn btn-primary">
+
+                    Add Company
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

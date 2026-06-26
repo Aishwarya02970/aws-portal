@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+            <h3>Posted Jobs</h3>
+
+            <a href="/recruiter/add-job"
+               class="btn btn-light">
+
+                + Add New Job
+
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if jobs %}
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Job Title</th>
+
+                        <th>Company</th>
+
+                        <th>Location</th>
+
+                        <th>Experience</th>
+
+                        <th>Salary</th>
+
+                        <th>Deadline</th>
+
+                        <th width="250">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for job in jobs %}
+
+                    <tr>
+
+                        <td>{{ job.job_id }}</td>
+
+                        <td>{{ job.title }}</td>
+
+                        <td>{{ job.company.company_name }}</td>
+
+                        <td>{{ job.location }}</td>
+
+                        <td>{{ job.experience }}</td>
+
+                        <td>{{ job.salary }}</td>
+
+                        <td>{{ job.deadline }}</td>
+
+                        <td>
+
+                            <a href="/recruiter/edit-job/{{ job.job_id }}"
+                               class="btn btn-warning btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a href="/recruiter/delete-job/{{ job.job_id }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this job?')">
+
+                                Delete
+
+                            </a>
+
+                            <a href="/recruiter/applicants/{{ job.job_id }}"
+                               class="btn btn-success btn-sm">
+
+                                Applicants
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-warning text-center">
+
+                <h4>No Jobs Posted Yet</h4>
+
+                <br>
+
+                <a href="/recruiter/add-job"
+                   class="btn btn-primary">
+
+                    Post Your First Job
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

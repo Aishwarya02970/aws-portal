@@ -1,0 +1,148 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Applicants</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if applications %}
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Application ID</th>
+
+                        <th>Applicant Name</th>
+
+                        <th>Email</th>
+
+                        <th>Job Title</th>
+
+                        <th>Resume</th>
+
+                        <th>Status</th>
+
+                        <th width="250">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for application in applications %}
+
+                    <tr>
+
+                        <td>{{ application.application_id }}</td>
+
+                        <td>{{ application.user.fullname }}</td>
+
+                        <td>{{ application.user.email }}</td>
+
+                        <td>{{ application.job.title }}</td>
+
+                        <td>
+
+                            <a href="{{ url_for('static',
+                            filename='uploads/' + application.resume) }}"
+                            target="_blank"
+                            class="btn btn-info btn-sm">
+
+                                View Resume
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            {% if application.status == "Applied" %}
+
+                                <span class="badge bg-primary">
+                                    Applied
+                                </span>
+
+                            {% elif application.status == "Shortlisted" %}
+
+                                <span class="badge bg-success">
+                                    Shortlisted
+                                </span>
+
+                            {% elif application.status == "Rejected" %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    {{ application.status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="/recruiter/shortlist/{{ application.application_id }}"
+                               class="btn btn-success btn-sm">
+
+                                Shortlist
+
+                            </a>
+
+                            <a href="/recruiter/reject/{{ application.application_id }}"
+                               class="btn btn-danger btn-sm">
+
+                                Reject
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-warning text-center">
+
+                <h5>
+
+                    No applications received for this job.
+
+                </h5>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

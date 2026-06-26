@@ -1,0 +1,311 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Welcome Section -->
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body">
+
+                    <h2>
+                        Welcome, {{ session['user'] }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Find your dream job and manage your applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row mt-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-primary">
+                        <i class="bi bi-search"></i>
+                    </h1>
+
+                    <h5>Browse Jobs</h5>
+
+                    <p>Search thousands of jobs.</p>
+
+                    <a href="/applicant/jobs"
+                       class="btn btn-primary">
+
+                        View Jobs
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-success">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </h1>
+
+                    <h5>Applications</h5>
+
+                    <p>Track applied jobs.</p>
+
+                    <a href="/applicant/myapplications"
+                       class="btn btn-success">
+
+                        My Applications
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-warning">
+                        <i class="bi bi-person-circle"></i>
+                    </h1>
+
+                    <h5>My Profile</h5>
+
+                    <p>Update profile information.</p>
+
+                    <a href="/applicant/profile"
+                       class="btn btn-warning">
+
+                        View Profile
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-danger">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </h1>
+
+                    <h5>Logout</h5>
+
+                    <p>Sign out securely.</p>
+
+                    <a href="/logout"
+                       class="btn btn-danger">
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mt-5">
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-primary">
+                        2500+
+                    </h2>
+
+                    <h5>
+                        Available Jobs
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-success">
+                        500+
+                    </h2>
+
+                    <h5>
+                        Top Companies
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-danger">
+                        12000+
+                    </h2>
+
+                    <h5>
+                        Registered Applicants
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Jobs -->
+    <div class="card mt-5 shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>
+                Latest Job Openings
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Python Developer</td>
+                        <td>Infosys</td>
+                        <td>Bangalore</td>
+                        <td>₹8 LPA</td>
+
+                        <td>
+
+                            <a href="/applicant/jobs"
+                               class="btn btn-success btn-sm">
+
+                                Apply
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Java Developer</td>
+                        <td>TCS</td>
+                        <td>Hyderabad</td>
+                        <td>₹10 LPA</td>
+
+                        <td>
+
+                            <a href="/applicant/jobs"
+                               class="btn btn-success btn-sm">
+
+                                Apply
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Cloud Engineer</td>
+                        <td>Amazon</td>
+                        <td>Chennai</td>
+                        <td>₹12 LPA</td>
+
+                        <td>
+
+                            <a href="/applicant/jobs"
+                               class="btn btn-success btn-sm">
+
+                                Apply
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

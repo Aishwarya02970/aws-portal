@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>👤 Recruiter Profile</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 text-center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                         width="150"
+                         class="img-fluid rounded-circle mb-3">
+
+                </div>
+
+                <div class="col-md-8">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ recruiter.name if recruiter else "Recruiter" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ recruiter.email if recruiter else "recruiter@gmail.com" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Company</th>
+                            <td>{{ recruiter.company if recruiter else "Not Added" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ recruiter.phone if recruiter else "Not Available" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Role</th>
+                            <td>Recruiter</td>
+                        </tr>
+
+                    </table>
+
+                    <a href="/recruiter/dashboard" class="btn btn-primary">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

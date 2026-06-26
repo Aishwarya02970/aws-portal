@@ -1,0 +1,231 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4 text-center">
+        Admin Dashboard
+    </h2>
+
+    <div class="row">
+
+        <!-- Total Users -->
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-white bg-primary shadow">
+
+                <div class="card-body text-center">
+
+                    <h1>{{ total_users }}</h1>
+
+                    <h5>Total Users</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Companies -->
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-white bg-success shadow">
+
+                <div class="card-body text-center">
+
+                    <h1>{{ total_companies }}</h1>
+
+                    <h5>Companies</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Jobs -->
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-white bg-warning shadow">
+
+                <div class="card-body text-center">
+
+                    <h1>{{ total_jobs }}</h1>
+
+                    <h5>Jobs Posted</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Applications -->
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-white bg-danger shadow">
+
+                <div class="card-body text-center">
+
+                    <h1>{{ total_applications }}</h1>
+
+                    <h5>Applications</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Manage Users</h5>
+
+                    <p>View, delete and manage all registered users.</p>
+
+                    <a href="/admin/users"
+                       class="btn btn-primary">
+
+                        View Users
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Manage Companies</h5>
+
+                    <p>View all registered companies.</p>
+
+                    <a href="/admin/companies"
+                       class="btn btn-success">
+
+                        View Companies
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Manage Jobs</h5>
+
+                    <p>View and monitor all posted jobs.</p>
+
+                    <a href="/admin/jobs"
+                       class="btn btn-warning">
+
+                        View Jobs
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Applications</h5>
+
+                    <p>Monitor all job applications.</p>
+
+                    <a href="/admin/applications"
+                       class="btn btn-danger">
+
+                        View Applications
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Logout</h5>
+
+                    <p>Exit from Admin Panel.</p>
+
+                    <a href="/logout"
+                       class="btn btn-dark">
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>Reports</h5>
+
+            <p>View system statistics and generate reports.</p>
+
+            <a href="/admin/reports"
+               class="btn btn-info">
+
+                View Reports
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

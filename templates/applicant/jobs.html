@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Available Jobs</h2>
+
+    <div class="row">
+
+        {% for job in jobs %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h4>{{ job.title }}</h4>
+
+                    <h6 class="text-primary">
+                        {{ job.company.company_name }}
+                    </h6>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job.location }}
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        {{ job.salary }}
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        {{ job.experience }}
+                    </p>
+
+                    <p>
+                        <strong>Job Type:</strong>
+                        {{ job.job_type }}
+                    </p>
+
+                    <p>
+                        {{ job.description[:150] }}...
+                    </p>
+
+                    <a href="/applicant/apply/{{ job.job_id }}"
+                       class="btn btn-success">
+
+                        Apply Now
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

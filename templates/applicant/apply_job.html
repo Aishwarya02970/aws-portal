@@ -1,0 +1,200 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- Job Details -->
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3>{{ job.title }}</h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+
+                            <th width="30%">Company</th>
+
+                            <td>{{ job.company }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Skills Required</th>
+
+                            <td>{{ job.skills }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Location</th>
+
+                            <td>{{ job.location }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Salary</th>
+
+                            <td>{{ job.salary }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Description</th>
+
+                            <td>{{ job.description }}</td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Apply Form -->
+
+        <div class="col-md-5">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>Apply for this Job</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/applicant/submitApplication/{{ job.job_id }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+                        <!-- Resume -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Upload Resume
+
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                name="resume"
+                                accept=".pdf,.doc,.docx"
+                                required>
+
+                        </div>
+
+                        <!-- Cover Letter -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Cover Letter
+
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="6"
+                                name="cover_letter"
+                                placeholder="Write a short cover letter..."
+                                required></textarea>
+
+                        </div>
+
+                        <!-- Experience -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Experience
+
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="experience">
+
+                                <option>Fresher</option>
+
+                                <option>1 Year</option>
+
+                                <option>2 Years</option>
+
+                                <option>3 Years</option>
+
+                                <option>5+ Years</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Expected Salary -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Expected Salary
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="expected_salary"
+                                placeholder="Example : 8 LPA">
+
+                        </div>
+
+                        <!-- Apply Button -->
+
+                        <div class="d-grid">
+
+                            <button
+                                class="btn btn-success btn-lg">
+
+                                Apply Now
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

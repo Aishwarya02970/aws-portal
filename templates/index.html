@@ -1,0 +1,432 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-primary text-white rounded p-5 mb-5">
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+            <h1 class="display-4 fw-bold">
+                Find Your Dream Job
+            </h1>
+
+            <p class="lead mt-3">
+                Search thousands of verified jobs from top companies like
+                TCS, Infosys, Wipro, Amazon, Google and Microsoft.
+            </p>
+
+            <a href="/register" class="btn btn-warning btn-lg mt-3">
+                Get Started
+            </a>
+
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img src="{{ url_for('static', filename='images/job.png') }}"
+                 class="img-fluid"
+                 width="450"
+                 alt="Job Search">
+        </div>
+
+    </div>
+</section>
+
+<!-- Search Section -->
+<div class="card shadow mb-5">
+
+    <div class="card-body">
+
+        <h3 class="text-center mb-4">
+            Search Jobs
+        </h3>
+
+        <form action="/search" method="GET">
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="keyword"
+                        placeholder="Job Title or Skills">
+                </div>
+
+                <div class="col-md-3">
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="location"
+                        placeholder="Location">
+                </div>
+
+                <div class="col-md-3">
+                    <select
+                        class="form-select"
+                        name="experience">
+
+                        <option value="">
+                            Experience
+                        </option>
+
+                        <option>Fresher</option>
+                        <option>1-2 Years</option>
+                        <option>3-5 Years</option>
+                        <option>5+ Years</option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        class="btn btn-primary w-100">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Latest Jobs -->
+
+<h2 class="mb-4 text-center">
+    Latest Jobs
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card shadow mb-4">
+
+            <div class="card-body">
+
+                <h4>Python Developer</h4>
+
+                <h6 class="text-primary">
+                    Infosys
+                </h6>
+
+                <p>
+
+                    Location :
+                    Bangalore
+
+                </p>
+
+                <p>
+
+                    Salary :
+                    ₹8 LPA
+
+                </p>
+
+                <a href="/login"
+                   class="btn btn-success">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow mb-4">
+
+            <div class="card-body">
+
+                <h4>Java Developer</h4>
+
+                <h6 class="text-primary">
+                    TCS
+                </h6>
+
+                <p>
+
+                    Location :
+                    Hyderabad
+
+                </p>
+
+                <p>
+
+                    Salary :
+                    ₹10 LPA
+
+                </p>
+
+                <a href="/login"
+                   class="btn btn-success">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow mb-4">
+
+            <div class="card-body">
+
+                <h4>Cloud Engineer</h4>
+
+                <h6 class="text-primary">
+                    Amazon
+
+                </h6>
+
+                <p>
+
+                    Location :
+                    Chennai
+
+                </p>
+
+                <p>
+
+                    Salary :
+                    ₹12 LPA
+
+                </p>
+
+                <a href="/login"
+                   class="btn btn-success">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Top Companies -->
+<div class="container mt-5">
+
+    <h2 class="text-center mb-5">
+        Top Companies Hiring
+    </h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/tcs.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">TCS</h5>
+        </div>
+
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/infosys.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">Infosys</h5>
+        </div>
+
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/wipro.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">Wipro</h5>
+        </div>
+
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/google.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">Google</h5>
+        </div>
+
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/microsoft.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">Microsoft</h5>
+        </div>
+
+        <!-- Add this after you download amazon.png -->
+        <!--
+        <div class="col-md-2 col-6 mb-4">
+            <img src="{{ url_for('static', filename='images/amazon.png') }}"
+                 width="100" height="100">
+            <h5 class="mt-2">Amazon</h5>
+        </div>
+        -->
+
+    </div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row text-center mt-5">
+
+    <div class="col-md-3">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+
+                <h2>5000+</h2>
+
+                <p>Jobs</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h2>1200+</h2>
+
+                <p>Companies</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-warning">
+
+            <div class="card-body">
+
+                <h2>25000+</h2>
+
+                <p>Applicants</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-danger text-white">
+
+            <div class="card-body">
+
+                <h2>98%</h2>
+
+                <p>Placement Success</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Why Choose Us -->
+
+<div class="mt-5">
+
+    <h2 class="text-center mb-4">
+        Why Choose AWS Job Portal?
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>💼</h3>
+
+                    <h5>Verified Companies</h5>
+
+                    <p>
+
+                        Only trusted recruiters can
+                        post jobs.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>⚡</h3>
+
+                    <h5>Quick Apply</h5>
+
+                    <p>
+
+                        Apply to jobs in one click.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>📈</h3>
+
+                    <h5>Career Growth</h5>
+
+                    <p>
+
+                        Build your professional career
+                        with top companies.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

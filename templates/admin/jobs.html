@@ -1,0 +1,157 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row mb-4">
+
+        <div class="col-md-8">
+
+            <h2 class="fw-bold">
+                Available Jobs
+            </h2>
+
+            <p class="text-muted">
+                Browse the latest job opportunities from top companies.
+            </p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <form method="GET" action="/jobs">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Search Jobs"
+                        name="keyword">
+
+                    <button
+                        class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Latest Job Openings
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Skills</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if jobs %}
+
+                        {% for job in jobs %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ job.title }}
+
+                            </td>
+
+                            <td>
+
+                                {{ job.company.company_name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ job.skills }}
+
+                            </td>
+
+                            <td>
+
+                                {{ job.location }}
+
+                            </td>
+
+                            <td>
+
+                                {{ job.salary }}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="/apply/{{ job.job_id }}"
+                                    class="btn btn-success btn-sm">
+
+                                    Apply
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="text-center text-danger">
+
+                                No Jobs Available
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

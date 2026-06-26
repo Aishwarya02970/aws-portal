@@ -1,0 +1,225 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>Post a New Job</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/recruiter/save-job" method="POST">
+
+                <!-- Company -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Company
+                    </label>
+
+                    <select class="form-select"
+                            name="company_id"
+                            required>
+
+                        <option value="">
+                            Select Company
+                        </option>
+
+                        {% for company in companies %}
+
+                        <option value="{{ company.company_id }}">
+
+                            {{ company.company_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Job Title -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Job Title
+
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="title"
+                        required>
+
+                </div>
+
+                <!-- Description -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Job Description
+
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        rows="5"
+                        name="description"
+                        required></textarea>
+
+                </div>
+
+                <!-- Skills -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Required Skills
+
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="skills"
+                        placeholder="Python, Flask, SQL, AWS">
+
+                </div>
+
+                <!-- Salary -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Salary
+
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="salary"
+                        placeholder="8 LPA">
+
+                </div>
+
+                <!-- Location -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Job Location
+
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="location">
+
+                </div>
+
+                <!-- Experience -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Experience
+
+                    </label>
+
+                    <select
+                        class="form-select"
+                        name="experience">
+
+                        <option>Fresher</option>
+                        <option>1 Year</option>
+                        <option>2 Years</option>
+                        <option>3 Years</option>
+                        <option>5+ Years</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Job Type -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Job Type
+
+                    </label>
+
+                    <select
+                        class="form-select"
+                        name="job_type">
+
+                        <option>Full Time</option>
+                        <option>Part Time</option>
+                        <option>Internship</option>
+                        <option>Contract</option>
+                        <option>Remote</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Deadline -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+
+                        Application Deadline
+
+                    </label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="deadline">
+
+                </div>
+
+                <button
+                    class="btn btn-success">
+
+                    Post Job
+
+                </button>
+
+                <a href="/recruiter/dashboard"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
